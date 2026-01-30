@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background-color: #F2F2F7;
+  color: #000000;
+  overflow-x: hidden;
+}
+
+@layer components {
+  .ios-button {
+    @apply px-6 py-3 rounded-ios font-medium text-base transition-all duration-150 active:scale-95;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+  }
+  
+  .ios-button-primary {
+    @apply ios-button bg-ios-blue text-white shadow-ios;
+  }
+  
+  .ios-button-primary:hover:not(:disabled) {
+    @apply brightness-110;
+  }
+  
+  .ios-button-primary:active:not(:disabled) {
+    @apply brightness-90;
+  }
+  
+  .ios-button-secondary {
+    @apply ios-button bg-ios-secondaryBackground text-ios-blue shadow-ios;
+  }
+  
+  .ios-input {
+    @apply w-full px-4 py-3 bg-ios-secondaryBackground border-0 rounded-ios text-base;
+    @apply focus:outline-none focus:ring-2 focus:ring-ios-blue transition-all duration-200;
+    font-weight: 400;
+    letter-spacing: -0.3px;
+  }
+  
+  .ios-card {
+    @apply bg-ios-secondaryBackground rounded-ios-lg shadow-ios;
+  }
+  
+  .ios-label {
+    @apply text-sm font-medium text-ios-secondaryLabel mb-2 block;
+    letter-spacing: -0.2px;
+  }
+  
+  .ios-blur {
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    background-color: rgba(255, 255, 255, 0.72);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .smooth-scroll {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
